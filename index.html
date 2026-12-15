@@ -536,9 +536,9 @@ html.cv-skip .cover-title,html.cv-skip .btn-start{animation:none !important;opac
 .scale-assembly{position:relative;width:min(100%,calc(630*var(--u)));aspect-ratio:530/430;}
 .scale-grey-shadow{position:absolute;bottom:3%;left:50%;transform:translateX(-50%);width:90%;height:11%;background:#F5F4EF;border-radius:50%;z-index:1;}
 .scale-base-img{position:absolute;bottom:7%;left:50%;transform:translateX(-50%);width:58%;height:auto;z-index:4;pointer-events:none;}
-.scale-beam-wrapper{position:absolute;top:59.5%;left:50%;width:60%;height:7.7%;transform:translate(-50%,-50%) rotate(0deg);transform-origin:50% 50%;transition:transform .85s cubic-bezier(.34,1.3,.64,1);z-index:3;}
+.scale-beam-wrapper{position:absolute;top:59.5%;left:50%;width:60%;height:7.7%;transform:translate3d(-50%,-50%,0) rotate(0deg);transform-origin:50% 50%;transition:transform .85s cubic-bezier(.22,1,.36,1);will-change:transform;backface-visibility:hidden;z-index:3;}
 .scale-arm-img{width:100%;height:100%;object-fit:contain;display:block;}
-.basket-usa-group,.basket-china-group{position:absolute;top:-212%;width:62%;transform-origin:50% 74%;transition:transform .85s cubic-bezier(.34,1.3,.64,1);z-index:5;}
+.basket-usa-group,.basket-china-group{position:absolute;top:-212%;width:62%;transform-origin:50% 74%;transition:transform .85s cubic-bezier(.22,1,.36,1);will-change:transform;backface-visibility:hidden;z-index:5;}
 .basket-usa-group{left:-26%}.basket-china-group{right:-26%}
 .basket-img{width:100%;height:auto;display:block;position:relative;z-index:3;}
 .pan-dropped-icon{position:absolute;width:32%;height:auto;opacity:0;transform:translateY(-20px) scale(.8);transition:opacity .45s ease,transform .55s cubic-bezier(.175,.885,.32,1.275);z-index:2;pointer-events:none;}
@@ -923,17 +923,37 @@ html:not(.mobile) #content-modal .dialog-header-area{min-height:46px;padding-bot
 html:not(.mobile) #content-modal .dialog-divider{margin:0 0 18px calc(var(--flag) + 14px);}
 html:not(.mobile) #content-modal .modal-cat-badge{width:96px;height:96px;top:-48px;}
 .dialog-card h2{font-size:clamp(19px,2cqw,22px);}
-#card-body{flex:1 1 auto;min-height:0;font-size:15px;line-height:1.55;margin-bottom:0;padding-right:10px;overflow-y:auto;overflow-x:hidden;scrollbar-gutter:stable;}
+.card-body-wrap{position:relative;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;}
+.card-body-wrap.has-scroll::after{
+  content:'';
+  position:absolute;
+  left:0;
+  right:18px;
+  bottom:0;
+  height:36px;
+  background:linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0.96));
+  pointer-events:none;
+  opacity:1;
+  transition:opacity .18s ease;
+}
+.card-body-wrap.has-scroll.at-end::after{opacity:0;}
+@media (forced-colors:active){.card-body-wrap.has-scroll::after{display:none;}}
+#card-body{flex:1 1 auto;min-height:0;font-size:15px;line-height:1.55;margin-bottom:0;padding:2px 14px 20px 4px;margin-left:-4px;overflow-y:auto;overflow-x:hidden;scrollbar-gutter:stable;}
+#card-body:not(.is-scroll){overflow-y:visible;padding:0;margin-left:0;scrollbar-gutter:auto;}
 #card-body::-webkit-scrollbar{width:13px;}
 #card-body::-webkit-scrollbar-track{background:#fcfcfc;}
 #card-body::-webkit-scrollbar-thumb{background:#8b8b8b;border-radius:7px;border:2px solid #fcfcfc;}
 @supports (-moz-appearance:none){#card-body{scrollbar-width:auto;scrollbar-color:#8b8b8b #fcfcfc;}}
-html.mobile #card-body{overflow-y:visible;padding-right:0;scrollbar-gutter:auto;}
+#card-body.is-scroll:focus-visible{outline:3px solid var(--red);outline-offset:1px;border-radius:4px;}
+html.mobile #card-body{overflow-y:visible;padding:0;margin-left:0;scrollbar-gutter:auto;}
 
 html:not(.mobile) .fb-open .selection-board{opacity:0;visibility:hidden;}
 /* Keep scale strictly stationary across normal, feedback, and completion states */
 html:not(.mobile) .fb-open .scale-stage-wrapper,
 html:not(.mobile) .complete .scale-stage-wrapper{transform:translateY(-28px);}
+@container (max-width:980px){
+  html:not(.mobile) .complete .scale-stage-wrapper{transform:translateY(-54px);}
+}
 
 /* Category picker in a light panel, desktop only */
 @container (min-width:1100px) and (min-height:455px){
@@ -949,7 +969,7 @@ html:not(.mobile) .complete .scale-stage-wrapper{transform:translateY(-28px);}
 }
 html:not(.mobile) .stage-view{padding-left:var(--pad);padding-right:var(--pad);}
 .selection-board,.sub-title,.appbar-inner::after{transition:opacity .25s ease;}
-.pan-dropped-icon{transition:opacity .45s ease,transform .55s cubic-bezier(.175,.885,.32,1.275),left .45s ease,bottom .45s ease;}
+.pan-dropped-icon{will-change:transform,opacity;backface-visibility:hidden;transition:opacity .45s ease,transform .55s cubic-bezier(.22,1.12,.36,1),left .45s cubic-bezier(.22,1,.36,1),bottom .45s cubic-bezier(.22,1,.36,1);}
 
 /* Desktop end slide: message + "View bibliography" under the stationary scale */
 @keyframes comp-fade-in{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
@@ -1179,7 +1199,7 @@ html.mobile .cat-item.m-locked .m-open{cursor:not-allowed}
         </div>
         <hr class="dialog-divider" aria-hidden="true">
         <p class="sr-only" id="card-result"></p>
-        <p id="card-body"></p>
+        <div class="card-body-wrap" id="cardBodyWrap"><p id="card-body"></p></div>
         <button class="icon-btn close-card-btn" id="close-dialog-btn" type="button" aria-label="Close and continue"><svg viewBox="0 0 32.83 32.83" aria-hidden="true" focusable="false"><path class="ring" d="M16.41,32.33A15.92,15.92,0,1,0,.5,16.41,15.92,15.92,0,0,0,16.41,32.33"/><path class="xglyph" d="M22.02,10.8L10.81,22.02M10.81,10.8L22.02,22.02"/></svg></button>
       </div>
     </div>
@@ -1374,11 +1394,19 @@ html.mobile .cat-item.m-locked .m-open{cursor:not-allowed}
       if (!(m === contentModal && !isMobile())) signalTop();   // the desktop card opens in place: nothing to scroll back to
       focusFinal(focusEl);
     }
+    function quantumCardHeight(card) {
+      var t = $('card-title'), b = $('card-body'), keepT = t.textContent, keepB = b.textContent;
+      var q = DATA.quantum;
+      t.textContent = q.title; b.textContent = q.body;
+      var qh = card.offsetHeight;
+      t.textContent = keepT; b.textContent = keepB;
+      return qh;
+    }
     function tallestCard(card) {
       var t = $('card-title'), b = $('card-body'), keepT = t.textContent, keepB = b.textContent, max = 0;
       ORDER.forEach(function (k) { t.textContent = DATA[k].title; b.textContent = DATA[k].body; max = Math.max(max, card.offsetHeight); });
       t.textContent = keepT; b.textContent = keepB;
-      return max;
+      return Math.min(max, quantumCardHeight(card));
     }
     function cardMetrics() {
       var wrap = $('scale-wrap');
@@ -1416,14 +1444,28 @@ html.mobile .cat-item.m-locked .m-open{cursor:not-allowed}
       if (fit > h && h < FRAME_STD) { h = Math.min(FRAME_STD, fit); set(h); }
       card.style.marginTop = keepMT; card.style.maxHeight = keepMax;
     }
+    function updateCardScrollFade() {
+      var b = $('card-body'), wrap = $('cardBodyWrap');
+      if (!b || !wrap) return;
+      if (!wrap.classList.contains('has-scroll')) { wrap.classList.remove('at-end'); return; }
+      var atEnd = (b.scrollTop + b.clientHeight >= b.scrollHeight - 4);
+      wrap.classList.toggle('at-end', atEnd);
+    }
+    (function () {
+      var b = $('card-body');
+      if (b) b.addEventListener('scroll', updateCardScrollFade, { passive: true });
+    })();
     function syncCardScrollRegion() {
-      var b = $('card-body'), t = $('card-title');
+      var b = $('card-body'), t = $('card-title'), wrap = $('cardBodyWrap');
       if (!b || !t) return;
-      if (!isMobile() && b.scrollHeight > b.clientHeight + 1) {
+      if (!isMobile() && b.classList.contains('is-scroll') && b.scrollHeight > b.clientHeight + 2) {
         b.tabIndex = 0;
         b.setAttribute('role', 'region');
         b.setAttribute('aria-label', t.textContent + ' details');
+        if (wrap) { wrap.classList.add('has-scroll'); updateCardScrollFade(); }
       } else {
+        b.classList.remove('is-scroll');
+        if (wrap) { wrap.classList.remove('has-scroll', 'at-end'); }
         b.removeAttribute('tabindex');
         b.removeAttribute('role');
         b.removeAttribute('aria-label');
@@ -1432,16 +1474,20 @@ html.mobile .cat-item.m-locked .m-open{cursor:not-allowed}
     function fitModal(m) {
       var card = m.querySelector('.dialog-card,.center-modal,.biblio-card');
       var mob = isMobile();
-      container.style.height = '';
-      container.style.minHeight = baseMin();
+      if (mob || m !== contentModal) {
+        container.style.height = '';
+        container.style.minHeight = baseMin();
+      }
       if (!card) return;
       if (m === contentModal) {
         card.style.marginTop = '';
         card.style.maxHeight = '';
+        card.style.height = '';
         card.style.width = '';
         card.classList.remove('is-tight');
-        var b0 = $('card-body');
-        if (b0) { b0.style.maxHeight = ''; b0.scrollTop = 0; }
+        var b0 = $('card-body'), w0Wrap = $('cardBodyWrap');
+        if (b0) { b0.classList.remove('is-scroll'); b0.style.maxHeight = ''; b0.scrollTop = 0; }
+        if (w0Wrap) { w0Wrap.classList.remove('has-scroll', 'at-end'); }
       }
       if (mob) {
         if (m !== biblioOverlay) container.style.minHeight = (card.offsetHeight + 100) + 'px';
@@ -1451,27 +1497,15 @@ html.mobile .cat-item.m-locked .m-open{cursor:not-allowed}
       if (m === contentModal) {
         var cm = cardMetrics(), ch = container.offsetHeight;
         var b = $('card-body');
-        var maxCardH = ch - cm.minTop - 14;
+        var qH = quantumCardHeight(card);
+        var maxCardH = Math.min(qH, ch - cm.minTop - 14);
         card.style.marginTop = '0px';
-        /* long text: first make the card a little wider (as far as a clear gap to the scale allows) so it needs fewer lines */
-        if (card.offsetHeight > maxCardH) {
-          var w0 = card.getBoundingClientRect().width, scaleLeft = 1e9;
-          [].forEach.call($('scale-wrap').querySelectorAll('img'), function (im) { var r = im.getBoundingClientRect(); if (r.width > 0) scaleLeft = Math.min(scaleLeft, r.left); });
-          var room = scaleLeft - card.getBoundingClientRect().right - 20;   /* keep 20px clear of the scale artwork */
-          for (var extra = Math.min(72, Math.floor(room)); extra >= 12; extra -= 12) {
-            card.style.width = (w0 + extra) + 'px';
-            if (card.offsetHeight <= maxCardH) break;
-            if (extra - 12 < 12) break;
-          }
-          if (card.offsetHeight > maxCardH && room < 12) card.style.width = '';
-        }
         var natural = card.getBoundingClientRect().top - container.getBoundingClientRect().top;
-        if (card.offsetHeight > maxCardH) {
-          card.classList.add('is-tight');
-          natural = card.getBoundingClientRect().top - container.getBoundingClientRect().top;
-        }
-        if (card.offsetHeight > maxCardH) {
-          card.style.maxHeight = Math.max(220, maxCardH) + 'px';
+        if (card.offsetHeight > maxCardH + 0.5) {
+          var targetH = Math.max(220, maxCardH);
+          card.style.height = targetH + 'px';
+          card.style.maxHeight = targetH + 'px';
+          if (b) b.classList.add('is-scroll');
         }
         card.style.marginTop = Math.max(0, cm.topFor(card.offsetHeight) - natural) + 'px';
         syncCardScrollRegion();
@@ -1494,9 +1528,9 @@ html.mobile .cat-item.m-locked .m-open{cursor:not-allowed}
     function updateScale() {
       var net = loads.china - loads.usa, angle = 0;
       if (net > 0) angle = Math.min(11, 4 + net * 3.5); else if (net < 0) angle = Math.max(-11, -4 + net * 3.5);
-      beam.style.transform = 'translate(-50%, -50%) rotate(' + angle + 'deg)';
-      basketUsa.style.transform = 'rotate(' + (-angle) + 'deg)';
-      basketChina.style.transform = 'rotate(' + (-angle) + 'deg)';
+      beam.style.transform = 'translate3d(-50%, -50%, 0) rotate(' + angle + 'deg)';
+      basketUsa.style.transform = 'translateZ(0) rotate(' + (-angle) + 'deg)';
+      basketChina.style.transform = 'translateZ(0) rotate(' + (-angle) + 'deg)';
       function names(side) {
         var n = ORDER.filter(function (k) { return answered[k] && DATA[k].leader === side; }).map(function (k) { return DATA[k].title; });
         return n.length ? n.join(', ') : 'empty';
@@ -1598,14 +1632,27 @@ html.mobile .cat-item.m-locked .m-open{cursor:not-allowed}
 
     function placeCompletion() {
       var p = $('completion-panel'), w = $('scale-wrap'), sb = document.querySelector('.selection-board');
-      if (isMobile()) { p.style.left = p.style.width = p.style.bottom = ''; return; }
+      if (isMobile()) { p.style.left = p.style.width = p.style.bottom = p.style.top = ''; return; }
       p.style.left = w.offsetLeft + 'px';
       p.style.width = w.offsetWidth + 'px';
       if (sb && stageEl && container) {
+        var cr = container.getBoundingClientRect();
+        var wr = w.getBoundingClientRect();
+        var scaleBottom = wr.bottom - cr.top;
         var sbBottomInContainer = stageEl.offsetTop + sb.offsetTop + sb.offsetHeight;
         var containerH = container.offsetHeight;
         var alignBottom = Math.max(16, containerH - sbBottomInContainer);
-        p.style.bottom = alignBottom + 'px';
+        var panelH = p.offsetHeight || 88;
+        var maxBottomBelowScale = Math.floor(containerH - (scaleBottom + 10 + panelH));
+        if (maxBottomBelowScale >= 12) {
+          p.style.top = '';
+          p.style.bottom = Math.min(alignBottom, maxBottomBelowScale) + 'px';
+        } else {
+          p.style.bottom = '';
+          p.style.top = Math.round(scaleBottom + 10) + 'px';
+          var neededH = Math.ceil(scaleBottom + 10 + panelH + 18);
+          if (neededH > containerH) container.style.height = neededH + 'px';
+        }
       }
     }
     function showCompletion(fromBack) {
