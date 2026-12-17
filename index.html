@@ -55,8 +55,8 @@ html{overflow-x:hidden;overflow-y:auto;scroll-behavior:smooth;}
 body{
   font-family:'Noto Sans',Arial,sans-serif;
   -webkit-font-smoothing:antialiased;
-  max-width:min(var(--frame-max,1120px), calc(100% - 16px));
-  margin:8px auto !important;
+  max-width:min(var(--frame-max,1120px), calc(100% - 24px));
+  margin:12px auto !important;
   border-radius:8px;
   box-shadow:var(--mb-shadow-frame);
   position:relative;
@@ -614,7 +614,7 @@ html.cv-skip .cover-title,html.cv-skip .btn-start{animation:none !important;opac
 /* MOBILE (<=690px, aligned to original Hype + MC update)    */
 /* ========================================================= */
 html.mobile{--icon:44px;}
-html.mobile body{max-width:none;margin:8px !important;border-radius:8px;box-shadow:var(--mb-shadow-frame);}
+html.mobile body{max-width:none;margin:12px !important;border-radius:8px;box-shadow:var(--mb-shadow-frame);}
 html.mobile .interactive-container{height:auto;min-height:0;border-radius:8px;}
 
 /* Mobile Cover (matched to image_ee20b0.png & M1/M5 mobile covers) */
@@ -1083,7 +1083,7 @@ html.mobile .cat-item.m-locked .m-open{cursor:not-allowed}
       </div>
       <section class="selection-board" aria-label="Technology categories">
         <div class="cat-item" data-cat="ai" role="group" aria-labelledby="t-ai q-ai">
-          <button type="button" class="m-open" data-cat="ai"></button><span class="m-tick" aria-hidden="true"><svg viewBox="0 0 20 20" focusable="false"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.8"/><polyline points="6.3 10.3 8.9 12.9 13.9 7.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <button type="button" class="m-open" data-cat="ai" aria-label="AI – see who is in the lead"></button><span class="m-tick" aria-hidden="true"><svg viewBox="0 0 20 20" focusable="false"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.8"/><polyline points="6.3 10.3 8.9 12.9 13.9 7.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           <div class="cat-badge" aria-hidden="true"><img src="Resources/PastedVector-52.svg" alt=""></div>
           <span class="cat-title" id="t-ai">AI</span><span class="sr-only" id="q-ai">– who is in the lead? Choose US or China.</span>
           <div class="cat-radios">
@@ -1092,7 +1092,7 @@ html.mobile .cat-item.m-locked .m-open{cursor:not-allowed}
           </div>
         </div>
         <div class="cat-item" data-cat="fiveG" role="group" aria-labelledby="t-fiveG q-fiveG">
-          <button type="button" class="m-open" data-cat="fiveG"></button><span class="m-tick" aria-hidden="true"><svg viewBox="0 0 20 20" focusable="false"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.8"/><polyline points="6.3 10.3 8.9 12.9 13.9 7.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <button type="button" class="m-open" data-cat="fiveG" aria-label="5G – see who is in the lead"></button><span class="m-tick" aria-hidden="true"><svg viewBox="0 0 20 20" focusable="false"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.8"/><polyline points="6.3 10.3 8.9 12.9 13.9 7.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           <div class="cat-badge" aria-hidden="true"><img src="Resources/PastedVector-62.svg" alt=""></div>
           <span class="cat-title" id="t-fiveG">5G</span><span class="sr-only" id="q-fiveG">– who is in the lead? Choose US or China.</span>
           <div class="cat-radios">
@@ -1101,7 +1101,7 @@ html.mobile .cat-item.m-locked .m-open{cursor:not-allowed}
           </div>
         </div>
         <div class="cat-item" data-cat="quantum" role="group" aria-labelledby="t-quantum q-quantum">
-          <button type="button" class="m-open" data-cat="quantum"></button><span class="m-tick" aria-hidden="true"><svg viewBox="0 0 20 20" focusable="false"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.8"/><polyline points="6.3 10.3 8.9 12.9 13.9 7.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <button type="button" class="m-open" data-cat="quantum" aria-label="Quantum computing and communications – see who is in the lead"></button><span class="m-tick" aria-hidden="true"><svg viewBox="0 0 20 20" focusable="false"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.8"/><polyline points="6.3 10.3 8.9 12.9 13.9 7.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           <div class="cat-badge" aria-hidden="true"><img src="Resources/PastedVector-63.svg" alt=""></div>
           <span class="cat-title" id="t-quantum">Quantum computing and communications</span><span class="sr-only" id="q-quantum">– who is in the lead? Choose US or China.</span>
           <div class="cat-radios">
@@ -1110,7 +1110,7 @@ html.mobile .cat-item.m-locked .m-open{cursor:not-allowed}
           </div>
         </div>
         <div class="cat-item" data-cat="cars" role="group" aria-labelledby="t-cars q-cars">
-          <button type="button" class="m-open" data-cat="cars"></button><span class="m-tick" aria-hidden="true"><svg viewBox="0 0 20 20" focusable="false"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.8"/><polyline points="6.3 10.3 8.9 12.9 13.9 7.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <button type="button" class="m-open" data-cat="cars" aria-label="Self-driving cars – see who is in the lead"></button><span class="m-tick" aria-hidden="true"><svg viewBox="0 0 20 20" focusable="false"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.8"/><polyline points="6.3 10.3 8.9 12.9 13.9 7.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           <div class="cat-badge" aria-hidden="true"><img src="Resources/PastedVector-64.svg" alt=""></div>
           <span class="cat-title" id="t-cars">Self-driving cars</span><span class="sr-only" id="q-cars">– who is in the lead? Choose US or China.</span>
           <div class="cat-radios">
@@ -1119,7 +1119,7 @@ html.mobile .cat-item.m-locked .m-open{cursor:not-allowed}
           </div>
         </div>
         <div class="cat-item" data-cat="semiconductors" role="group" aria-labelledby="t-semiconductors q-semiconductors">
-          <button type="button" class="m-open" data-cat="semiconductors"></button><span class="m-tick" aria-hidden="true"><svg viewBox="0 0 20 20" focusable="false"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.8"/><polyline points="6.3 10.3 8.9 12.9 13.9 7.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <button type="button" class="m-open" data-cat="semiconductors" aria-label="Semiconductors – see who is in the lead"></button><span class="m-tick" aria-hidden="true"><svg viewBox="0 0 20 20" focusable="false"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.8"/><polyline points="6.3 10.3 8.9 12.9 13.9 7.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           <div class="cat-badge" aria-hidden="true"><img src="Resources/PastedVector-65.svg" alt=""></div>
           <span class="cat-title" id="t-semiconductors">Semiconductors</span><span class="sr-only" id="q-semiconductors">– who is in the lead? Choose US or China.</span>
           <div class="cat-radios">
@@ -2068,7 +2068,7 @@ html.mobile .cat-item.m-locked .m-open{cursor:not-allowed}
         requestAnimationFrame(function () { queued = false; _report(); });
       }
       function _report(force) {
-        var h = Math.ceil(document.body.getBoundingClientRect().height) + 4;
+        var h = Math.ceil(document.body.getBoundingClientRect().height) + 12;  /* 12px top margin + 12px bottom + Moodle snippet's 20px buffer = 32px total clearance */
         if (force !== true && Math.abs(h - lastSent) <= 2) return;
         lastSent = h;
         window.parent.postMessage({ type: 'resize', app: 'ce-interactive', height: h }, '*');
